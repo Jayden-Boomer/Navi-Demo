@@ -145,3 +145,64 @@ body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidde
 .map-wrap.map-enlarged { overflow: auto; }
 .map-wrap.map-enlarged #floor-map { min-width: 880px; min-height: 404px; }
 .map-wrap.map-reset { overflow: hidden; }
+
+/* Give the map its own full-height pane in wide standalone and focus views. */
+@media screen and (min-width: 1100px) {
+    #main.workspace {
+        max-width: none;
+        padding-inline: 20px;
+    }
+
+    #page-navigate .nav-grid {
+        grid-template-columns: clamp(260px, 22vw, 320px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .phone-caption {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    #demo-panel-scroll {
+        display: grid;
+        grid-template-columns: clamp(240px, 20vw, 280px) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        align-content: stretch;
+        gap: 12px 16px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    #demo-panel-scroll > .presenter {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        max-height: none;
+        overflow-x: hidden;
+    }
+
+    #demo-panel-scroll > .map-card {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+    #demo-panel-scroll > .journey-details {
+        grid-column: 1;
+        grid-row: 2;
+        max-height: 160px;
+    }
+
+    #presenter-panel .scenario-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #presenter-panel .scenario {
+        min-height: 44px;
+    }
+
+    #presenter-panel .response-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -491,7 +491,7 @@ function initializePhoneSizing(){
  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;fitPhoneToViewport();});};
  window.addEventListener("resize",schedule);window.addEventListener("orientationchange",schedule);window.addEventListener("load",schedule);
  window.visualViewport?.addEventListener("resize",schedule);
- if("ResizeObserver"in window){const observer=new ResizeObserver(schedule);for(const selector of [".topbar",".phone-caption",".nav-grid"]){const element=document.querySelector(selector);if(element)observer.observe(element);}}
+ if("ResizeObserver"in window){const observer=new ResizeObserver(schedule);for(const selector of [".phone-caption",".nav-grid"]){const element=document.querySelector(selector);if(element)observer.observe(element);}}
  fitPhoneToViewport();
 }
 

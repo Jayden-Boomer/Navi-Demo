@@ -750,7 +750,7 @@ function initializePhoneSizing(){
  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;fitPhoneToViewport();});};
  window.addEventListener("resize",schedule);window.addEventListener("orientationchange",schedule);window.addEventListener("load",schedule);
  window.visualViewport?.addEventListener("resize",schedule);
- if("ResizeObserver"in window){const observer=new ResizeObserver(schedule);for(const selector of [".topbar",".phone-caption",".nav-grid"]){const element=document.querySelector(selector);if(element)observer.observe(element);}}
+ if("ResizeObserver"in window){const observer=new ResizeObserver(schedule);for(const selector of [".phone-caption",".nav-grid"]){const element=document.querySelector(selector);if(element)observer.observe(element);}}
  fitPhoneToViewport();
 }
 
@@ -776,7 +776,6 @@ function showPage(next,{focus=true}={}){
  if(next==="preferences"&&app.s.state==="Guiding")app.pause();
  page=next;$("page-navigate").hidden=false;$("mobile-navigation").hidden=next!=="navigate";for(const n of ["saved","preferences"])$("page-"+n).hidden=n!==next;
  for(const b of document.querySelectorAll(".navbtn[data-page]")){if(b.dataset.page===next)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}
- $("crumb").textContent={navigate:"Navigation demo",saved:"Saved routes",preferences:"Preferences"}[next];
  if(next==="preferences")fillPreferences();if(next==="saved")renderSaved();
  if(focus){const target=$("page-"+next);target.setAttribute("tabindex","-1");target.focus({preventScroll:true});}if(location.hash!=="#"+next)history.replaceState(null,"","#"+next);$("phone-scroll").scrollTop=0;
 }
@@ -819,7 +818,6 @@ document.addEventListener("change",e=>{
 $("preferences-form").addEventListener("submit",e=>{e.preventDefault();reviewPreferences();});$("cancel-preferences").addEventListener("click",()=>{fillPreferences();$("settings-feedback").textContent="Unconfirmed changes cancelled.";});$("restore-preferences").addEventListener("click",()=>reviewPreferences({...DEFAULTS},true));$("pref-volume").addEventListener("input",()=>$("volume-value").textContent=`${$("pref-volume").value}%`);
 $("dialog-cancel").addEventListener("click",()=>{$("confirm-dialog").close();dialogAction=null;});$("dialog-confirm").addEventListener("click",()=>{const fn=dialogAction;dialogAction=null;$("confirm-dialog").close();if(fn)fn();});$("confirm-dialog").addEventListener("cancel",()=>dialogAction=null);
 $("dialog-stop").addEventListener("click",()=>{dialogAction=null;$("confirm-dialog").close();app.stop();showPage("navigate");});
-$("presenter-toggle").addEventListener("click",()=>{const hide=!$("presenter-panel").hidden;$("presenter-panel").hidden=hide;$("presenter-toggle").setAttribute("aria-pressed",String(!hide));if(page!=="navigate")showPage("navigate");});
 $("map-zoom-in").addEventListener("click",()=>{$("map-wrap").style.overflow="auto";$("floor-map").style.minWidth="880px";$("floor-map").style.minHeight="404px";toast("Map enlarged. Scroll within the map, or use the text route below it.");});$("map-zoom-out").addEventListener("click",()=>{$("floor-map").style.minWidth="";$("floor-map").style.minHeight="";$("map-wrap").style.overflow="hidden";});
 $("speech").addEventListener("change",()=>{
  if(!$("speech").checked){speech.enabled=false;speech.cancel();app.deferCheckIn=false;$("speech-status").textContent="Audio is off. All guidance and replies remain available as text.";app.armCheckIn();return;}
@@ -847,3 +845,4 @@ initializePhoneSizing();
 </script>
 </body>
 </html>
+

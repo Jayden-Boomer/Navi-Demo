@@ -1,94 +1,453 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#174f43">
-<meta name="description" content="Navi App Demo: an accessible, offline indoor-navigation demonstration with mapped routing, guarded recovery and simulated assistance.">
-<title>Navi · Accessible voice-led mobile demo</title>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174f43">
+    <meta name="description"
+        content="Navi App Demo: an accessible, offline indoor-navigation demonstration with mapped routing, guarded recovery and simulated assistance.">
+    <title>Navi · Accessible voice-led mobile demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+    <a class="skip" href="#main">Skip to main content</a>
 
-<div class="app">
- <main class="workspace" id="main" tabindex="-1">
- <section id="page-navigate">
-<h1 class="sr-only">Navi mobile demo</h1>
-<div class="nav-grid">
-   <div class="phone-stage"><p class="phone-caption">THE NAVI MOBILE APP <span>Interactive demo</span></p><div class="phone-viewport" id="phone-viewport"><section class="traveler" aria-labelledby="traveler-title"><div class="phone-screen">
-    <div class="phone-statusbar" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span class="phone-indicators"><svg viewBox="0 0 48 17" width="46" height="17"><use href="Images/icons.svg#i-phone-status"/></svg></span></div>
-<div class="traveler-top"><button type="button" class="phone-stop" id="header-stop" data-action="stop" aria-label="Stop navigation" hidden><svg class="icon"><use href="Images/icons.svg#i-stop"/></svg></button><h2 id="traveler-title">Navi</h2></div><div class="phone-scroll" id="phone-scroll"><div id="mobile-navigation">
-    <div class="guide-face" id="guide-face"><div class="guide-symbol" id="guide-symbol"><svg class="icon"><use href="Images/icons.svg#i-compass"/></svg></div><p class="eyebrow sr-only" id="guide-kicker">Here when you’re ready</p><span class="state-badge" id="state-badge">Ready</span><h3 id="prompt-title">A little guidance.<br>A clearer way forward.</h3><p class="phone-route-label" id="phone-route-label">Your indoor navigation companion.</p><p class="guide-sub" id="prompt-detail">Start Navi when you’re ready.</p></div>
-    <div class="traveler-body">
-     <div id="traveler-actions"></div>
-     <div class="control-grid" id="session-controls" hidden>
-            <button type="button" class="secondary" data-verbal="Repeat" id="pause-button"><svg class="icon"><use href="Images/icons.svg#i-pause"/></svg>Pause</button>
-      <button type="button" class="secondary" data-verbal="I need help"><svg class="icon"><use href="Images/icons.svg#i-heart"/></svg>Help</button>
-      <button type="button" class="danger-button" data-verbal="Stop"><svg class="icon"><use href="Images/icons.svg#i-stop"/></svg>Stop</button>
-     </div>
-     <p class="voice-hint" id="voice-hint">Use a large button or a spoken reply.</p>
-    </div></div></div><nav class="phone-appnav" aria-label="Navi app screens"><button type="button" class="navbtn" data-page="navigate" aria-current="page" aria-label="Navigate"><svg class="icon"><use href="Images/icons.svg#i-compass"/></svg><span>Navigate</span></button><button type="button" class="navbtn" data-page="saved" aria-label="Saved routes"><svg class="icon"><use href="Images/icons.svg#i-bookmark"/></svg><span>Routes</span></button><button type="button" class="navbtn" data-page="preferences" aria-label="Preferences"><svg class="icon"><use href="Images/icons.svg#i-sliders"/></svg><span>Settings</span></button></nav><div class="home-indicator" aria-hidden="true"></div></div></section></div><a class="mobile-control-link" href="#presenter-panel">Jump to simulated spoken replies ↓</a><p class="phone-bottom-caption">Large text, simple controls and audible guidance.<br>State names and symbols accompany every color.</p></div>
-   <div class="right-column" id="demo-panel-scroll" role="region" aria-label="Demo controls and journey" tabindex="0">
-    <section class="presenter" id="presenter-panel" aria-labelledby="presenter-heading">
-<div class="section-head"><div class="presenter-label"><svg class="icon" aria-hidden="true"><use href="Images/icons.svg#i-sliders"/></svg><h2 id="presenter-heading">Demo controls</h2></div><label class="speech-control" for="speech"><input type="checkbox" id="speech" checked>Read aloud</label></div>
-<div class="conversation"><div class="conversation-heading sr-only"><h3>Audible guidance</h3><span id="response-stage">Choose a reply below</span></div>
-<div class="prompt-bubble"><span class="bubble-label">Navi says</span><p id="audible-prompt"></p></div>
-<p class="response-label sr-only">Simulate your spoken response</p><div class="response-buttons" id="response-buttons" role="group" aria-label="Suggested spoken replies"></div>
-<p class="response-echo sr-only" id="response-echo" aria-live="polite">Choose a reply to begin. No microphone is needed.</p>
+    <div class="app">
+        <main class="workspace" id="main" tabindex="-1">
+            <section id="page-navigate">
+                <h1 class="sr-only">Navi mobile demo</h1>
+                <div class="nav-grid">
+                    <div class="phone-stage">
+                        <p class="phone-caption">THE NAVI MOBILE APP <span>Interactive demo</span></p>
+                        <div class="phone-viewport" id="phone-viewport">
+                            <section class="traveler" aria-labelledby="traveler-title">
+                                <div class="phone-screen">
+                                    <div class="phone-statusbar" aria-hidden="true"><span>9:41</span><span
+                                            class="phone-island"></span><span class="phone-indicators"><svg
+                                                viewBox="0 0 48 17" width="46" height="17">
+                                                <use href="Images/icons.svg#i-phone-status" />
+                                            </svg></span></div>
+                                    <div class="traveler-top"><button type="button" class="phone-stop" id="header-stop"
+                                            data-action="stop" aria-label="Stop navigation" hidden><svg class="icon">
+                                                <use href="Images/icons.svg#i-stop" />
+                                            </svg></button>
+                                        <h2 id="traveler-title">Navi</h2>
+                                    </div>
+                                    <div class="phone-scroll" id="phone-scroll">
+                                        <div id="mobile-navigation">
+                                            <div class="guide-face" id="guide-face">
+                                                <div class="guide-symbol" id="guide-symbol"><svg class="icon">
+                                                        <use href="Images/icons.svg#i-compass" />
+                                                    </svg></div>
+                                                <p class="eyebrow sr-only" id="guide-kicker">Here when you’re ready</p>
+                                                <span class="state-badge" id="state-badge">Ready</span>
+                                                <h3 id="prompt-title">A little guidance.<br>A clearer way forward.</h3>
+                                                <p class="phone-route-label" id="phone-route-label">Your indoor
+                                                    navigation companion.</p>
+                                                <p class="guide-sub" id="prompt-detail">Start Navi when you’re ready.
+                                                </p>
+                                            </div>
+                                            <div class="traveler-body">
+                                                <div id="traveler-actions"></div>
+                                                <div class="control-grid" id="session-controls" hidden>
+                                                    <button type="button" class="secondary" data-verbal="Repeat"
+                                                        id="pause-button"><svg class="icon">
+                                                            <use href="Images/icons.svg#i-pause" />
+                                                        </svg>Pause</button>
+                                                    <button type="button" class="secondary"
+                                                        data-verbal="I need help"><svg class="icon">
+                                                            <use href="Images/icons.svg#i-heart" />
+                                                        </svg>Help</button>
+                                                    <button type="button" class="danger-button" data-verbal="Stop"><svg
+                                                            class="icon">
+                                                            <use href="Images/icons.svg#i-stop" />
+                                                        </svg>Stop</button>
+                                                </div>
+                                                <p class="voice-hint" id="voice-hint">Use a large button or a spoken
+                                                    reply.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <nav class="phone-appnav" aria-label="Navi app screens"><button type="button"
+                                            class="navbtn" data-page="navigate" aria-current="page"
+                                            aria-label="Navigate"><svg class="icon">
+                                                <use href="Images/icons.svg#i-compass" />
+                                            </svg><span>Navigate</span></button><button type="button" class="navbtn"
+                                            data-page="saved" aria-label="Saved routes"><svg class="icon">
+                                                <use href="Images/icons.svg#i-bookmark" />
+                                            </svg><span>Routes</span></button><button type="button" class="navbtn"
+                                            data-page="preferences" aria-label="Preferences"><svg class="icon">
+                                                <use href="Images/icons.svg#i-sliders" />
+                                            </svg><span>Settings</span></button></nav>
+                                    <div class="home-indicator" aria-hidden="true"></div>
+                                </div>
+                            </section>
+                        </div><a class="mobile-control-link" href="#presenter-panel">Jump to simulated spoken replies
+                            ↓</a>
+                        <p class="phone-bottom-caption">Large text, simple controls and audible guidance.<br>State names
+                            and symbols accompany every color.</p>
+                    </div>
+                    <div class="right-column" id="demo-panel-scroll" role="region"
+                        aria-label="Demo controls and journey" tabindex="0">
+                        <section class="presenter" id="presenter-panel" aria-labelledby="presenter-heading">
+                            <div class="section-head">
+                                <div class="presenter-label"><svg class="icon" aria-hidden="true">
+                                        <use href="Images/icons.svg#i-sliders" />
+                                    </svg>
+                                    <h2 id="presenter-heading">Demo controls</h2>
+                                </div><label class="speech-control" for="speech"><input type="checkbox" id="speech"
+                                        checked>Read aloud</label>
+                            </div>
+                            <div class="conversation">
+                                <div class="conversation-heading sr-only">
+                                    <h3>Audible guidance</h3><span id="response-stage">Choose a reply below</span>
+                                </div>
+                                <div class="prompt-bubble"><span class="bubble-label">Navi says</span>
+                                    <p id="audible-prompt"></p>
+                                </div>
+                                <p class="response-label sr-only">Simulate your spoken response</p>
+                                <div class="response-buttons" id="response-buttons" role="group"
+                                    aria-label="Suggested spoken replies"></div>
+                                <p class="response-echo sr-only" id="response-echo" aria-live="polite">Choose a reply to
+                                    begin. No microphone is needed.</p>
 
-<p class="storage-note" id="storage-note" hidden>Browser storage is unavailable. Your settings last for this open demo.</p></div>
-<div class="compact-scenarios" role="group" aria-label="Simulate the environment"><div class="scenario-grid">
-     <button type="button" class="scenario" data-action="obstacle" id="scenario-obstacle"><svg class="icon"><use href="Images/icons.svg#i-cart"/></svg><span>Block corridor</span></button>
-     <button type="button" class="scenario" data-action="camera-toggle" id="scenario-camera"><svg class="icon"><use href="Images/icons.svg#i-camera"/></svg><span>Lose camera</span></button>
-     <button type="button" class="scenario" data-action="location-toggle" id="scenario-location"><svg class="icon"><use href="Images/icons.svg#i-floor"/></svg><span>Wrong floor</span></button>
-     <button type="button" class="scenario" data-action="fall"><svg class="icon"><use href="Images/icons.svg#i-heart"/></svg><span>Fall check-in</span></button>
-     <button type="button" class="scenario" data-action="clear"><svg class="icon"><use href="Images/icons.svg#i-check"/></svg><span>Clear closures</span></button>
-     <button type="button" class="scenario" data-action="reset"><svg class="icon"><use href="Images/icons.svg#i-reset"/></svg><span>Reset trip</span></button>
-    </div></div>
-<details class="demo-extras"><summary>More controls</summary><div class="extra-controls"><div class="always-commands" role="group" aria-label="Voice commands available during a trip"><button type="button" data-verbal="Repeat">“Repeat”</button><button type="button" data-verbal="Pause">“Pause”</button><button type="button" data-verbal="Resume">“Resume”</button><button type="button" data-verbal="Stop">“Stop”</button><button type="button" data-verbal="Help">“Help”</button></div><div class="audio-row"><button type="button" class="secondary small" id="replay-audio">Replay guidance</button></div>
-<p id="speech-status" class="audio-note">Press Start or a spoken reply to enable an available on-device voice.</p><form class="command-form" id="command-form"><label class="command-label" for="command">Or type a spoken reply</label><div class="input-line"><input type="text" id="command" placeholder="e.g. Yes, or Library, floor 2" autocomplete="off" maxlength="200" aria-describedby="command-hint"><button type="submit" aria-label="Send command"><svg class="icon"><use href="Images/icons.svg#i-send"/></svg></button></div><p class="command-hint" id="command-hint">Voice input is simulated. Commands use the same checks as the buttons.</p></form>
-<details class="advanced-voice"><summary>Settings and navigation by voice</summary><div class="voice-settings"><button type="button" data-verbal="Open settings">“Open settings”</button><button type="button" data-verbal="Saved routes">“Saved routes”</button><button type="button" data-verbal="Back to navigation">“Back to navigation”</button><button type="button" data-verbal="Larger text">“Larger text”</button><button type="button" data-verbal="Higher contrast">“Higher contrast”</button><button type="button" data-verbal="Avoid stairs">“Avoid stairs”</button><button type="button" data-verbal="Use feet">“Use feet”</button><button type="button" data-verbal="Use meters">“Use meters”</button><button type="button" data-verbal="Use steps">“Use steps”</button><button type="button" data-verbal="Enable suggestions">“Enable suggestions”</button><button type="button" data-verbal="Use backup contact plan">“Use backup contact plan”</button><button type="button" data-verbal="Authorize help contact">“Authorize help contact”</button><button type="button" data-verbal="Allow location sharing">“Allow location sharing”</button><button type="button" data-verbal="Revoke sharing">“Revoke sharing”</button></div><p class="small muted">Navi asks for confirmation before saving a preference or sharing permission.</p></details>
-<details class="advanced"><summary>More input and assistance scenarios</summary><div class="advanced-body">
-     <div class="two-fields"><div><label class="field-label" for="camera-fixture">Camera condition</label><select id="camera-fixture"><option value="blocked">View blocked</option><option value="denied">Permission denied</option><option value="stale">No frame for over 1 second</option><option value="dark">Too dark</option><option value="bright">Too bright</option><option value="blur">Blurred frames</option><option value="heading">Camera facing over 30° off path</option><option value="range">Obstacle range unknown</option></select></div><div><label class="field-label" for="location-fixture">Position condition</label><select id="location-fixture"><option value="wrong-floor">Conflicting floor</option><option value="ambiguous">More than one location</option><option value="stale">Position older than 2 seconds</option><option value="heading">Heading missing</option><option value="missing">Position input missing</option></select></div></div>
-     <div class="button-row"><button type="button" class="secondary small" data-action="camera-fail">Apply camera condition</button><button type="button" class="secondary small" data-action="location-fail">Apply position condition</button></div>
-     <div class="button-row"><button type="button" class="secondary small" data-action="passing-frame">One passing frame</button><button type="button" class="secondary small" data-action="optional-signals">Good light + pressure</button></div>
-     <div class="two-fields"><div><label class="field-label" for="obstacle-type">Obstacle within 1.5 m</label><select id="obstacle-type"><option value="cart">Cart</option><option value="person">Person</option><option value="chair">Chair</option><option value="box">Box</option><option value="wall">Wall</option><option value="closed door">Closed door</option></select></div><div><label class="field-label" for="delivery-fixture">Contact delivery</label><select id="delivery-fixture"><option value="success">Primary succeeds</option><option value="primary-failure">Primary fails; try backup</option><option value="network">No network</option><option value="capability">Contact capability missing</option></select></div></div>
-     <div class="button-row"><button type="button" class="secondary small" data-action="timeout">Simulate 30 seconds without a reply</button><button type="button" class="secondary small" data-action="speech-toggle">Toggle speech-input availability</button></div>
-     <div class="button-row"><button type="button" class="secondary small" data-action="close-elevator">Close mapped elevator</button><button type="button" class="secondary small" data-action="shortcut">Simulate activation shortcut</button></div>
-     <div><button type="button" class="secondary small" id="motion-toggle">Enable phone motion experiment</button><p class="small muted" id="motion-status">Optional, off by default. Requires supported motion access. Phone movement can trigger false check-ins.</p></div>
-     <p class="small muted">Optional light and pressure cannot authorize movement. Contact controls only simulate delivery. Configure a fictional, authorized plan in Preferences.</p>
-    </div></details></div></details>
-</section>
-    <section class="map-card" aria-labelledby="map-heading"><div class="map-head"><div><h2 id="map-heading">Journey map</h2><p>Demo building · Floors 1 and 2</p></div><div class="map-actions"><button type="button" id="map-zoom-in" aria-label="Enlarge map"><svg class="icon"><use href="Images/icons.svg#i-plus"/></svg></button><button type="button" id="map-zoom-out" aria-label="Reset map size"><svg class="icon"><use href="Images/icons.svg#i-minus"/></svg></button></div></div><div class="map-wrap" id="map-wrap"><svg id="floor-map" viewBox="0 0 960 440" role="img" aria-label="Fictional floor map. You are in the main lobby on floor 1."></svg></div><div class="map-legend"><span><i class="legend-you"></i>You are here</span><span><i class="legend-line"></i>Selected route</span><span><i class="legend-block"></i>Closed link</span></div><div class="trip-summary"><div><span>From</span><b id="summary-location">Main lobby · F1</b></div><div><span>Destination</span><b id="summary-dest">Not selected</b></div><div><span id="summary-time-label">Route</span><b id="summary-time">Awaiting your choice</b></div></div></section>
-    <details class="journey-details"><summary>Route details and event log</summary><div class="journey-details-body"><div class="input-strip" id="input-strip"></div><section class="progress-section" id="progress-section" hidden><div class="progress-title"><span>Your route</span><span id="progress-count"></span></div><div class="progress-track"><div id="progress-bar"></div></div><ol class="step-list" id="step-list"></ol></section>
-    <details class="event-section"><summary>Session event log</summary><ol class="event-list" id="event-list"></ol><p class="command-hint">Event summaries are kept in memory. Typed commands, audio and transcripts are never saved.</p></details></div></details>
-   </div>
-  </div>
- </section>
- <section id="page-saved" class="content-page" hidden><div class="pagehead"><div><h1>Your familiar way.</h1><p>Routes you chose to remember, always checked again before use.</p></div></div><div id="saved-content"></div></section>
- <section id="page-preferences" class="content-page" hidden><div class="pagehead"><div><h1>Guidance, your way.</h1><p>Simple defaults. A little room to make Navi yours.</p></div></div><form id="preferences-form" class="page-card">
-  <h2>Trip and accessibility preferences</h2><p class="muted small">Review and confirm changes before they are saved on this browser. Safety holds, stop warnings and the 60-minute visual expiry cannot be disabled.</p>
-  <div class="pref-grid"><fieldset class="pref-group"><legend>How Navi guides</legend>
-   <div class="field"><label class="field-label" for="pref-ranking">Route preference</label><select id="pref-ranking" name="ranking"><option value="fastest">Fastest eligible route</option><option value="familiar">Most familiar route</option><option value="straightest">Fewest turns</option></select></div>
-   <div class="field"><label class="inline-check"><input type="checkbox" id="pref-avoid" name="avoidStairs">Always avoid stairs</label><p class="small">A hard constraint. Navi asks when a matching route is unavailable.</p></div>
-   <div class="field"><label class="field-label" for="pref-units">Distance units</label><select id="pref-units" name="units"><option value="steps">Steps</option><option value="meters">Meters</option><option value="feet">Feet</option></select></div>
-   <div class="field"><label class="field-label" for="pref-order">Instruction order</label><select id="pref-order" name="order"><option value="distance">Distance, then action</option><option value="action">Action, then distance</option></select></div>
-   <div class="field"><label class="field-label" for="pref-interval">Routine prompt interval</label><select id="pref-interval" name="interval"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select><p class="small">Used during automatic demo progression. Turn notice stays at least 3 simulated seconds; urgent stop cues interrupt immediately.</p></div>
-   <div class="field"><label class="field-label" for="pref-volume">Speech volume <output id="volume-value" for="pref-volume">80%</output></label><input id="pref-volume" name="volume" type="range" min="10" max="100" step="10"></div>
-  </fieldset><fieldset class="pref-group"><legend>Memory, display and assistance</legend>
-   <div class="field"><label class="inline-check"><input type="checkbox" id="pref-routines" name="routines">Offer saved and routine suggestions</label><p class="small">Suggestions always need your acceptance. Completed routes can be saved even when suggestions are off.</p></div>
-   <div class="field"><label class="inline-check"><input type="checkbox" id="pref-large" name="largeText">Larger text</label></div><div class="field"><label class="inline-check"><input type="checkbox" id="pref-contrast" name="highContrast">Higher contrast</label></div>
-   <div class="field"><label class="field-label" for="pref-plan">Fictional help plan</label><select id="pref-plan" name="plan"><option value="none">No saved plan</option><option value="primary">Accessibility contact</option><option value="backup">Accessibility contact + backup</option></select><p class="small">Roles only. No names or phone numbers are collected, and no message or call leaves this demo.</p></div>
-   <div class="field"><label class="inline-check"><input type="checkbox" id="pref-contact" name="contactConsent">Authorize this plan for help requests</label><p class="small">Purpose: assistance after Help or a 30-second check-in timeout. You can revoke this by clearing the choice and confirming.</p></div>
-   <div class="field"><label class="inline-check"><input type="checkbox" id="pref-sharing" name="shareLocation">Include approximate mapped location</label><p class="small">Only for the selected help recipient and purpose. Camera images, audio and transcripts are excluded.</p></div>
-  </fieldset></div><div class="pref-actions"><button type="submit" class="primary">Review changes</button><button type="button" class="secondary" id="cancel-preferences">Cancel changes</button><button type="button" class="secondary" id="restore-preferences">Restore defaults</button></div><p class="settings-feedback" id="settings-feedback" role="status"></p>
- </form><section class="page-card"><h2>Your data stays small.</h2><p class="muted">This file saves only confirmed preferences and routes on your browser. Camera and microphone input are not collected. Session summaries disappear when the page closes. Visual retention is a product requirement demonstrated with fictional metadata below.</p><details class="advanced"><summary>Try the consent and 60-minute expiry policy</summary><div class="advanced-body"><p class="small muted">A fictional visual item contains an ID and expiry only. No image is captured. Advancing this clock affects only the example.</p><label class="inline-check"><input type="checkbox" id="fixture-consent">Allow the fictional item for this retention demonstration</label><div class="button-row"><button type="button" class="secondary small" id="fixture-add">Add fictional item</button><button type="button" class="secondary small" id="fixture-revoke">Revoke and delete</button></div><div class="button-row"><button type="button" class="secondary small" data-retention="59">At 59 minutes</button><button type="button" class="secondary small" data-retention="60">At 60 minutes</button><button type="button" class="secondary small" data-retention="61">At 61 minutes</button></div><p id="retention-status" class="small" role="status">No fictional item. Capture requires purpose-specific consent.</p></div></details></section></section>
- <footer class="footer"><span>Fictional data · No medical monitoring or emergency response · No HIPAA compliance claim</span></footer>
- </main>
-</div>
-<div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div><div id="live-alert" class="sr-only" role="alert" aria-atomic="true"></div><div id="toast" class="toast" hidden></div>
-<dialog id="confirm-dialog" class="dialog-backdrop" aria-labelledby="dialog-title"><h2 id="dialog-title">Confirm preferences</h2><div id="dialog-content"></div><div class="button-row"><button type="button" class="secondary" id="dialog-cancel">Cancel</button><button type="button" class="primary" id="dialog-confirm">Confirm and save</button></div><button type="button" class="danger-button full" id="dialog-stop" hidden>Stop navigation</button></dialog>
+                                <p class="storage-note" id="storage-note" hidden>Browser storage is unavailable. Your
+                                    settings last for this open demo.</p>
+                            </div>
+                            <div class="compact-scenarios" role="group" aria-label="Simulate the environment">
+                                <div class="scenario-grid">
+                                    <button type="button" class="scenario" data-action="obstacle"
+                                        id="scenario-obstacle"><svg class="icon">
+                                            <use href="Images/icons.svg#i-cart" />
+                                        </svg><span>Block corridor</span></button>
+                                    <button type="button" class="scenario" data-action="camera-toggle"
+                                        id="scenario-camera"><svg class="icon">
+                                            <use href="Images/icons.svg#i-camera" />
+                                        </svg><span>Lose camera</span></button>
+                                    <button type="button" class="scenario" data-action="location-toggle"
+                                        id="scenario-location"><svg class="icon">
+                                            <use href="Images/icons.svg#i-floor" />
+                                        </svg><span>Wrong floor</span></button>
+                                    <button type="button" class="scenario" data-action="fall"><svg class="icon">
+                                            <use href="Images/icons.svg#i-heart" />
+                                        </svg><span>Fall check-in</span></button>
+                                    <button type="button" class="scenario" data-action="clear"><svg class="icon">
+                                            <use href="Images/icons.svg#i-check" />
+                                        </svg><span>Clear closures</span></button>
+                                    <button type="button" class="scenario" data-action="reset"><svg class="icon">
+                                            <use href="Images/icons.svg#i-reset" />
+                                        </svg><span>Reset trip</span></button>
+                                </div>
+                            </div>
+                            <details class="demo-extras">
+                                <summary>More controls</summary>
+                                <div class="extra-controls">
+                                    <div class="always-commands" role="group"
+                                        aria-label="Voice commands available during a trip"><button type="button"
+                                            data-verbal="Repeat">“Repeat”</button><button type="button"
+                                            data-verbal="Pause">“Pause”</button><button type="button"
+                                            data-verbal="Resume">“Resume”</button><button type="button"
+                                            data-verbal="Stop">“Stop”</button><button type="button"
+                                            data-verbal="Help">“Help”</button></div>
+                                    <div class="audio-row"><button type="button" class="secondary small"
+                                            id="replay-audio">Replay guidance</button></div>
+                                    <p id="speech-status" class="audio-note">Press Start or a spoken reply to enable an
+                                        available on-device voice.</p>
+                                    <form class="command-form" id="command-form"><label class="command-label"
+                                            for="command">Or type a spoken reply</label>
+                                        <div class="input-line"><input type="text" id="command"
+                                                placeholder="e.g. Yes, or Library, floor 2" autocomplete="off"
+                                                maxlength="200" aria-describedby="command-hint"><button type="submit"
+                                                aria-label="Send command"><svg class="icon">
+                                                    <use href="Images/icons.svg#i-send" />
+                                                </svg></button></div>
+                                        <p class="command-hint" id="command-hint">Voice input is simulated. Commands use
+                                            the same checks as the buttons.</p>
+                                    </form>
+                                    <details class="advanced-voice">
+                                        <summary>Settings and navigation by voice</summary>
+                                        <div class="voice-settings"><button type="button"
+                                                data-verbal="Open settings">“Open settings”</button><button
+                                                type="button" data-verbal="Saved routes">“Saved routes”</button><button
+                                                type="button" data-verbal="Back to navigation">“Back to
+                                                navigation”</button><button type="button"
+                                                data-verbal="Larger text">“Larger text”</button><button type="button"
+                                                data-verbal="Higher contrast">“Higher contrast”</button><button
+                                                type="button" data-verbal="Avoid stairs">“Avoid stairs”</button><button
+                                                type="button" data-verbal="Use feet">“Use feet”</button><button
+                                                type="button" data-verbal="Use meters">“Use meters”</button><button
+                                                type="button" data-verbal="Use steps">“Use steps”</button><button
+                                                type="button" data-verbal="Enable suggestions">“Enable
+                                                suggestions”</button><button type="button"
+                                                data-verbal="Use backup contact plan">“Use backup contact
+                                                plan”</button><button type="button"
+                                                data-verbal="Authorize help contact">“Authorize help
+                                                contact”</button><button type="button"
+                                                data-verbal="Allow location sharing">“Allow location
+                                                sharing”</button><button type="button"
+                                                data-verbal="Revoke sharing">“Revoke sharing”</button></div>
+                                        <p class="small muted">Navi asks for confirmation before saving a preference or
+                                            sharing permission.</p>
+                                    </details>
+                                    <details class="advanced">
+                                        <summary>More input and assistance scenarios</summary>
+                                        <div class="advanced-body">
+                                            <div class="two-fields">
+                                                <div><label class="field-label" for="camera-fixture">Camera
+                                                        condition</label><select id="camera-fixture">
+                                                        <option value="blocked">View blocked</option>
+                                                        <option value="denied">Permission denied</option>
+                                                        <option value="stale">No frame for over 1 second</option>
+                                                        <option value="dark">Too dark</option>
+                                                        <option value="bright">Too bright</option>
+                                                        <option value="blur">Blurred frames</option>
+                                                        <option value="heading">Camera facing over 30° off path</option>
+                                                        <option value="range">Obstacle range unknown</option>
+                                                    </select></div>
+                                                <div><label class="field-label" for="location-fixture">Position
+                                                        condition</label><select id="location-fixture">
+                                                        <option value="wrong-floor">Conflicting floor</option>
+                                                        <option value="ambiguous">More than one location</option>
+                                                        <option value="stale">Position older than 2 seconds</option>
+                                                        <option value="heading">Heading missing</option>
+                                                        <option value="missing">Position input missing</option>
+                                                    </select></div>
+                                            </div>
+                                            <div class="button-row"><button type="button" class="secondary small"
+                                                    data-action="camera-fail">Apply camera condition</button><button
+                                                    type="button" class="secondary small"
+                                                    data-action="location-fail">Apply position condition</button></div>
+                                            <div class="button-row"><button type="button" class="secondary small"
+                                                    data-action="passing-frame">One passing frame</button><button
+                                                    type="button" class="secondary small"
+                                                    data-action="optional-signals">Good light + pressure</button></div>
+                                            <div class="two-fields">
+                                                <div><label class="field-label" for="obstacle-type">Obstacle within 1.5
+                                                        m</label><select id="obstacle-type">
+                                                        <option value="cart">Cart</option>
+                                                        <option value="person">Person</option>
+                                                        <option value="chair">Chair</option>
+                                                        <option value="box">Box</option>
+                                                        <option value="wall">Wall</option>
+                                                        <option value="closed door">Closed door</option>
+                                                    </select></div>
+                                                <div><label class="field-label" for="delivery-fixture">Contact
+                                                        delivery</label><select id="delivery-fixture">
+                                                        <option value="success">Primary succeeds</option>
+                                                        <option value="primary-failure">Primary fails; try backup
+                                                        </option>
+                                                        <option value="network">No network</option>
+                                                        <option value="capability">Contact capability missing</option>
+                                                    </select></div>
+                                            </div>
+                                            <div class="button-row"><button type="button" class="secondary small"
+                                                    data-action="timeout">Simulate 30 seconds without a
+                                                    reply</button><button type="button" class="secondary small"
+                                                    data-action="speech-toggle">Toggle speech-input
+                                                    availability</button></div>
+                                            <div class="button-row"><button type="button" class="secondary small"
+                                                    data-action="close-elevator">Close mapped elevator</button><button
+                                                    type="button" class="secondary small"
+                                                    data-action="shortcut">Simulate activation shortcut</button></div>
+                                            <div><button type="button" class="secondary small" id="motion-toggle">Enable
+                                                    phone motion experiment</button>
+                                                <p class="small muted" id="motion-status">Optional, off by default.
+                                                    Requires supported motion access. Phone movement can trigger false
+                                                    check-ins.</p>
+                                            </div>
+                                            <p class="small muted">Optional light and pressure cannot authorize
+                                                movement. Contact controls only simulate delivery. Configure a
+                                                fictional, authorized plan in Preferences.</p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </details>
+                        </section>
+                        <section class="map-card" aria-labelledby="map-heading">
+                            <div class="map-head">
+                                <div>
+                                    <h2 id="map-heading">Journey map</h2>
+                                    <p>Demo building · Floors 1 and 2</p>
+                                </div>
+                                <div class="map-actions"><button type="button" id="map-zoom-in"
+                                        aria-label="Enlarge map"><svg class="icon">
+                                            <use href="Images/icons.svg#i-plus" />
+                                        </svg></button><button type="button" id="map-zoom-out"
+                                        aria-label="Reset map size"><svg class="icon">
+                                            <use href="Images/icons.svg#i-minus" />
+                                        </svg></button></div>
+                            </div>
+                            <div class="map-wrap" id="map-wrap"><svg id="floor-map" viewBox="0 0 960 440" role="img"
+                                    aria-label="Fictional floor map. You are in the main lobby on floor 1."></svg></div>
+                            <div class="map-legend"><span><i class="legend-you"></i>You are here</span><span><i
+                                        class="legend-line"></i>Selected route</span><span><i
+                                        class="legend-block"></i>Closed link</span></div>
+                            <div class="trip-summary">
+                                <div><span>From</span><b id="summary-location">Main lobby · F1</b></div>
+                                <div><span>Destination</span><b id="summary-dest">Not selected</b></div>
+                                <div><span id="summary-time-label">Route</span><b id="summary-time">Awaiting your
+                                        choice</b></div>
+                            </div>
+                        </section>
+                        <details class="journey-details">
+                            <summary>Route details and event log</summary>
+                            <div class="journey-details-body">
+                                <div class="input-strip" id="input-strip"></div>
+                                <section class="progress-section" id="progress-section" hidden>
+                                    <div class="progress-title"><span>Your route</span><span id="progress-count"></span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="progress-bar"></div>
+                                    </div>
+                                    <ol class="step-list" id="step-list"></ol>
+                                </section>
+                                <details class="event-section">
+                                    <summary>Session event log</summary>
+                                    <ol class="event-list" id="event-list"></ol>
+                                    <p class="command-hint">Event summaries are kept in memory. Typed commands, audio
+                                        and transcripts are never saved.</p>
+                                </details>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <section id="page-saved" class="content-page" hidden>
+                <div class="pagehead">
+                    <div>
+                        <h1>Your familiar way.</h1>
+                        <p>Routes you chose to remember, always checked again before use.</p>
+                    </div>
+                </div>
+                <div id="saved-content"></div>
+            </section>
+            <section id="page-preferences" class="content-page" hidden>
+                <div class="pagehead">
+                    <div>
+                        <h1>Guidance, your way.</h1>
+                        <p>Simple defaults. A little room to make Navi yours.</p>
+                    </div>
+                </div>
+                <form id="preferences-form" class="page-card">
+                    <h2>Trip and accessibility preferences</h2>
+                    <p class="muted small">Review and confirm changes before they are saved on this browser. Safety
+                        holds, stop warnings and the 60-minute visual expiry cannot be disabled.</p>
+                    <div class="pref-grid">
+                        <fieldset class="pref-group">
+                            <legend>How Navi guides</legend>
+                            <div class="field"><label class="field-label" for="pref-ranking">Route
+                                    preference</label><select id="pref-ranking" name="ranking">
+                                    <option value="fastest">Fastest eligible route</option>
+                                    <option value="familiar">Most familiar route</option>
+                                    <option value="straightest">Fewest turns</option>
+                                </select></div>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-avoid"
+                                        name="avoidStairs">Always avoid stairs</label>
+                                <p class="small">A hard constraint. Navi asks when a matching route is unavailable.</p>
+                            </div>
+                            <div class="field"><label class="field-label" for="pref-units">Distance units</label><select
+                                    id="pref-units" name="units">
+                                    <option value="steps">Steps</option>
+                                    <option value="meters">Meters</option>
+                                    <option value="feet">Feet</option>
+                                </select></div>
+                            <div class="field"><label class="field-label" for="pref-order">Instruction
+                                    order</label><select id="pref-order" name="order">
+                                    <option value="distance">Distance, then action</option>
+                                    <option value="action">Action, then distance</option>
+                                </select></div>
+                            <div class="field"><label class="field-label" for="pref-interval">Routine prompt
+                                    interval</label><select id="pref-interval" name="interval">
+                                    <option value="5">5 seconds</option>
+                                    <option value="10">10 seconds</option>
+                                    <option value="15">15 seconds</option>
+                                </select>
+                                <p class="small">Used during automatic demo progression. Turn notice stays at least 3
+                                    simulated seconds; urgent stop cues interrupt immediately.</p>
+                            </div>
+                            <div class="field"><label class="field-label" for="pref-volume">Speech volume <output
+                                        id="volume-value" for="pref-volume">80%</output></label><input id="pref-volume"
+                                    name="volume" type="range" min="10" max="100" step="10"></div>
+                        </fieldset>
+                        <fieldset class="pref-group">
+                            <legend>Memory, display and assistance</legend>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-routines"
+                                        name="routines">Offer saved and routine suggestions</label>
+                                <p class="small">Suggestions always need your acceptance. Completed routes can be saved
+                                    even when suggestions are off.</p>
+                            </div>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-large"
+                                        name="largeText">Larger text</label></div>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-contrast"
+                                        name="highContrast">Higher contrast</label></div>
+                            <div class="field"><label class="field-label" for="pref-plan">Fictional help
+                                    plan</label><select id="pref-plan" name="plan">
+                                    <option value="none">No saved plan</option>
+                                    <option value="primary">Accessibility contact</option>
+                                    <option value="backup">Accessibility contact + backup</option>
+                                </select>
+                                <p class="small">Roles only. No names or phone numbers are collected, and no message or
+                                    call leaves this demo.</p>
+                            </div>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-contact"
+                                        name="contactConsent">Authorize this plan for help requests</label>
+                                <p class="small">Purpose: assistance after Help or a 30-second check-in timeout. You can
+                                    revoke this by clearing the choice and confirming.</p>
+                            </div>
+                            <div class="field"><label class="inline-check"><input type="checkbox" id="pref-sharing"
+                                        name="shareLocation">Include approximate mapped location</label>
+                                <p class="small">Only for the selected help recipient and purpose. Camera images, audio
+                                    and transcripts are excluded.</p>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="pref-actions"><button type="submit" class="primary">Review changes</button><button
+                            type="button" class="secondary" id="cancel-preferences">Cancel changes</button><button
+                            type="button" class="secondary" id="restore-preferences">Restore defaults</button></div>
+                    <p class="settings-feedback" id="settings-feedback" role="status"></p>
+                </form>
+                <section class="page-card">
+                    <h2>Your data stays small.</h2>
+                    <p class="muted">This file saves only confirmed preferences and routes on your browser. Camera and
+                        microphone input are not collected. Session summaries disappear when the page closes. Visual
+                        retention is a product requirement demonstrated with fictional metadata below.</p>
+                    <details class="advanced">
+                        <summary>Try the consent and 60-minute expiry policy</summary>
+                        <div class="advanced-body">
+                            <p class="small muted">A fictional visual item contains an ID and expiry only. No image is
+                                captured. Advancing this clock affects only the example.</p><label
+                                class="inline-check"><input type="checkbox" id="fixture-consent">Allow the fictional
+                                item for this retention demonstration</label>
+                            <div class="button-row"><button type="button" class="secondary small" id="fixture-add">Add
+                                    fictional item</button><button type="button" class="secondary small"
+                                    id="fixture-revoke">Revoke and delete</button></div>
+                            <div class="button-row"><button type="button" class="secondary small" data-retention="59">At
+                                    59 minutes</button><button type="button" class="secondary small"
+                                    data-retention="60">At 60 minutes</button><button type="button"
+                                    class="secondary small" data-retention="61">At 61 minutes</button></div>
+                            <p id="retention-status" class="small" role="status">No fictional item. Capture requires
+                                purpose-specific consent.</p>
+                        </div>
+                    </details>
+                </section>
+            </section>
+            <footer class="footer"><span>Fictional data · No medical monitoring or emergency response · No HIPAA
+                    compliance claim</span></footer>
+        </main>
+    </div>
+    <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="sr-only" role="alert" aria-atomic="true"></div>
+    <div id="toast" class="toast" hidden></div>
+    <dialog id="confirm-dialog" class="dialog-backdrop" aria-labelledby="dialog-title">
+        <h2 id="dialog-title">Confirm preferences</h2>
+        <div id="dialog-content"></div>
+        <div class="button-row"><button type="button" class="secondary" id="dialog-cancel">Cancel</button><button
+                type="button" class="primary" id="dialog-confirm">Confirm and save</button></div><button type="button"
+            class="danger-button full" id="dialog-stop" hidden>Stop navigation</button>
+    </dialog>
 </body>
+
 </html>

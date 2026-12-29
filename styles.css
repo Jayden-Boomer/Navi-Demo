@@ -206,3 +206,64 @@ body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidde
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Put the phone and map above the controls in narrow focus views. */
+@media screen and (max-width: 1099.98px) {
+    @supports (grid-template-rows: subgrid) {
+        #page-navigate .nav-grid {
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+            gap: 12px;
+        }
+
+        #page-navigate .phone-stage {
+            grid-column: 1;
+            grid-row: 1;
+            padding: 0;
+            z-index: 1;
+        }
+
+        #page-navigate .phone-caption,
+        #page-navigate .phone-bottom-caption {
+            display: none;
+        }
+
+        #demo-panel-scroll {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-row: 1 / -1;
+            grid-template-columns: subgrid;
+            grid-template-rows: subgrid;
+            gap: 12px;
+            width: 100%;
+            height: auto;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        #demo-panel-scroll > .presenter {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            min-width: 0;
+            max-height: none;
+            overflow-x: hidden;
+            pointer-events: auto;
+        }
+
+        #demo-panel-scroll > .map-card {
+            grid-column: 2;
+            grid-row: 1;
+            pointer-events: auto;
+        }
+
+        #demo-panel-scroll > .journey-details {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            max-height: 120px;
+            pointer-events: auto;
+        }
+    }
+}
